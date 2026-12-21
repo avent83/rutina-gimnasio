@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IronLog • Rutina Upper/Lower 43+</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+                    },
+                    colors: {
+                        gh: {
+                            bg: '#0d1117',
+                            panel: '#161b22',
+                            border: '#30363d',
+                            text: '#c9d1d9',
+                            muted: '#8b949e',
+                            accent: '#58a6ff',
+                            success: '#238636',
+                            successBright: '#3fb950',
+                            warn: '#d29922',
+                            danger: '#f85149'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos personalizados para scroll y transiciones suaves */
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #484f58;
+            border-radius: 9999px;
+        }
+        .fade-in {
+            animation: fadeIn 0.2s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-gh-bg dark:text-gh-text min-h-screen transition-colors duration-200 pb-28">
+
+    <!-- Header estilo GitHub -->
+    <header class="sticky top-0 z-30 bg-white/90 dark:bg-gh-panel/90 backdrop-blur border-b border-slate-200 dark:border-gh-border">
+        <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-lg bg-slate-900 dark:bg-gh-text text-white dark:text-gh-bg flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/>
+                    </svg>
+                </div>
+                <div class="truncate">
+                    <h1 class="font-bold text-sm sm:text-base leading-tight truncate">ironlog / upper-lower-43</h1>
+                    <p class="text-[11px] text-slate-500 dark:text-gh-muted truncate">186 cm • <span id="header-weight">84.0</span> kg • Volumen limpio</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="openModal('sources-modal')" title="Fuentes Científicas" class="p-2 rounded-lg border border-slate-200 dark:border-gh-border hover:bg-slate-100 dark:hover:bg-gh-border/50 text-slate-600 dark:text-gh-muted transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                </button>
+                <button onclick="openModal('backup-modal')" title="Exportar / Importar JSON" class="p-2 rounded-lg border border-slate-200 dark:border-gh-border hover:bg-slate-100 dark:hover:bg-gh-border/50 text-slate-600 dark:text-gh-muted transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                    </svg>
+                </button>
+                <button onclick="toggleTheme()" id="theme-btn" title="Cambiar tema" class="p-2 rounded-lg border border-slate-200 dark:border-gh-border hover:bg-slate-100 dark:hover:bg-gh-border/50 text-slate-600 dark:text-gh-muted transition">
+                    <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                    </svg>
+                    <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navegación principal por pestañas -->
+        <nav class="max-w-3xl mx-auto px-4 flex gap-4 text-sm overflow-x-auto">
+            <button onclick="switchTab('rutina')" id="tab-rutina" class="py-2.5 border-b-2 font-medium whitespace-nowrap transition flex items-center gap-1.5 border-orange-500 dark:border-[#f78166] text-slate-900 dark:text-white">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                Rutina Semanal
+            </button>
+            <button onclick="switchTab('medidas')" id="tab-medidas" class="py-2.5 border-b-2 border-transparent font-medium whitespace-nowrap transition flex items-center gap-1.5 text-slate-500 dark:text-gh-muted hover:text-slate-800 dark:hover:text-gh-text">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
+                Medidas Mensuales
+            </button>
+        </nav>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="max-w-3xl mx-auto px-4 py-5">
+
+        <!-- VISTA 1: RUTINA SEMANAL -->
+        <section id="view-rutina" class="fade-in space-y-5">
+            <!-- Selector de día -->
+            <div class="grid grid-cols-5 sm:grid-cols-5 gap-2" id="day-selector">
+                <!-- Generado dinámicamente por JS -->
+            </div>
+
+            <!-- Tarjeta resumen del día -->
+            <div id="day-header" class="bg-white dark:bg-gh-panel border border-slate-200 dark:border-gh-border rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <!-- Dinámico -->
+            </div>
+
+            <!-- Lista de ejercicios o mensaje de descanso -->
+            <div id="exercises-container" class="space-y-4">
+                <!-- Dinámico -->
+            </div>
+        </section>
+
+        <!-- VISTA 2: MEDIDAS MENSUALES -->
+        <section id="view-medidas" class="hidden fade-in space-y-5">
+            <!-- Resumen de últimas medidas -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="measurements-cards">
+                <!-- Dinámico -->
+            </div>
+
+            <!-- Formulario para nuevo registro mensual -->
+            <div class="bg-white dark:bg-gh-panel border border-slate-200 dark:border-gh-border rounded-xl p-4">
+                <h2 class="font-semibold text-sm mb-3 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    Registrar Medidas del Mes
+                </h2>
+                <form id="measurement-form" onsubmit="saveMeasurement(event)" class="grid grid-cols-2 sm:grid-cols-5 gap-3 items-end">
+                    <div>
+                        <label class="block text-xs text-slate-500 dark:text-gh-muted mb-1">Fecha / Mes</label>
+                        <input type="month" id="m-date" required class="w-full rounded-lg border border-slate-300 dark:border-gh-border bg-slate-50 dark:bg-gh-bg px-2.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-500 dark:text-gh-muted mb-1">Peso (kg)</label>
+                        <input type="number" step="0.1" id="m-weight" required placeholder="84.0" class="w-full rounded-lg border border-slate-300 dark:border-gh-border bg-slate-50 dark:bg-gh-bg px-2.5 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-500 dark:text-gh-muted mb-1">Cintura (cm)</label>
+                        <input type="number" step="0.5" id="m-waist" required placeholder="85.0" class="w-full rounded-lg border border-slate-300 dark:border-gh-border bg-slate-50 dark:bg-gh-bg px-2.5 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-500 dark:text-gh-muted mb-1">Brazo (cm)</label>
+                        <input type="number" step="0.1" id="m-arm" required placeholder="38.0" class="w-full rounded-lg border border-slate-300 dark:border-gh-border bg-slate-50 dark:bg-gh-bg px-2.5 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <label class="block text-xs text-slate-500 dark:text-gh-muted mb-1">Muslo (cm)</label>
+                        <input type="number" step="0.1" id="m-thigh" required placeholder="58.0" class="w-full rounded-lg border border-slate-300 dark:border-gh-border bg-slate-50 dark:bg-gh-bg px-2.5 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="col-span-2 sm:col-span-5 flex justify-end mt-1">
+                        <button type="submit" class="w-full sm:w-auto px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 dark:bg-gh-success dark:hover:bg-[#2ea043] text-white text-sm font-medium transition">
+                            Guardar registro mensual
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Gráfico de evolución SVG -->
+            <div class="bg-white dark:bg-gh-panel border border-slate-200 dark:border-gh-border rounded-xl p-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h2 class="font-semibold text-sm">Evolución de medidas</h2>
+                    <div class="flex gap-1.5 text-xs">
+                        <button onclick="setChartMetric('weight')" id="chart-btn-weight" class="px-2.5 py-1 rounded-md border border-blue-500 bg-blue-500/10 text-blue-600 dark:text-gh-accent font-medium">Peso</button>
+                        <button onclick="setChartMetric('waist')" id="chart-btn-waist" class="px-2.5 py-1 rounded-md border border-slate-200 dark:border-gh-border text-slate-500 dark:text-gh-muted">Cintura</button>
+                        <button onclick="setChartMetric('arm')" id="chart-btn-arm" class="px-2.5 py-1 rounded-md border border-slate-200 dark:border-gh-border text-slate-500 dark:text-gh-muted">Brazo</button>
+                        <button onclick="setChartMetric('thigh')" id="chart-btn-thigh" class="px-2.5 py-1 rounded-md border border-slate-200 dark:border-gh-border text-slate-500 dark:text-gh-muted">Muslo</button>
+                    </div>
+                </div>
+                <div id="chart-container" class="w-full h-52 flex items-center justify-center">
+                    <!-- SVG generado por JS -->
+                </div>
+            </div>
+
+            <!-- Historial en tabla -->
+            <div class="bg-white dark:bg-gh-panel border border-slate-200 dark:border-gh-border rounded-xl overflow-hidden">
+                <div class="px-4 py-3 border-b border-slate-200 dark:border-gh-border flex items-center justify-between">
+                    <h2 class="font-semibold text-sm">Historial mensual</h2>
+                    <span class="text-xs text-slate-500 dark:text-gh-muted">Objetivo limpio: +0.5 a +1.0 kg/mes</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left">
+                        <thead class="text-xs text-slate-500 dark:text-gh-muted bg-slate-50 dark:bg-gh-bg/60 border-b border-slate-200 dark:border-gh-border">
+                            <tr>
+                                <th class="px-4 py-2.5 font-medium">Mes</th>
+                                <th class="px-4 py-2.5 font-medium">Peso</th>
+                                <th class="px-4 py-2.5 font-medium">Cintura</th>
+                                <th class="px-4 py-2.5 font-medium">Brazo</th>
+                                <th class="px-4 py-2.5 font-medium">Muslo</th>
+                                <th class="px-4 py-2.5 font-medium text-right">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="measurements-table" class="divide-y divide-slate-200 dark:divide-gh-border">
+                            <!-- Dinámico -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Barra flotante de Temporizador de Descanso -->
+    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-md bg-slate-900 dark:bg-[#21262d] text-white border border-slate-700 dark:border-gh-border rounded-2xl shadow-xl px-4 py-2.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+            <div class="w-2 h-2 rounded-full bg-emerald-400" id="timer-dot"></div>
+            <div>
+                <div class="text-[10px] uppercase tracking-wider text-slate-400 leading-none">Descanso</div>
+                <div id="timer-display" class="font-mono font-bold text-lg leading-tight">02:00</div>
+            </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+            <button onclick="startTimer(90)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 dark:bg-gh-bg hover:bg-slate-700 text-xs font-mono transition">90s</button>
+            <button onclick="startTimer(120)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 dark:bg-gh-bg hover:bg-slate-700 text-xs font-mono transition">2m</button>
+            <button onclick="startTimer(180)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 dark:bg-gh-bg hover:bg-slate-700 text-xs font-mono transition">3m</button>
+            <button onclick="toggleTimerPause()" id="timer-toggle-btn" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-medium transition">Iniciar</button>
+            <button onclick="resetTimer()" class="p-1.5 rounded-lg bg-slate-800 dark:bg-gh-bg hover:bg-slate-700 text-slate-300 transition" title="Reiniciar">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal: Sustitución Inteligente de Ejercicios -->
+    <div id="swap-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white dark:bg-gh-panel border border-slate-200 dark:border-gh-border rounded-t-2xl sm:rounded-2xl w-full max-w-lg max-h-[85vh] overflow-y-auto p-5 space-y-4">
+            <div class="flex items-start justify-between gap-2">
+                <div>
+                    <span class="text-xs font-medium text-blue-600 dark:text-gh-accent uppercase tracking-wide">Sustitución biomecánica</span>
+                    <h3 id="swap-modal-title" class="font-bold text-base mt-0.5">Cambiar ejercicio</h3>
+                </div>
+                <button onclick="closeModal('swap-modal')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-gh-border/50 text-slate-500">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-gh-muted">
+                Alternativas equivalentes seleccionadas según guías oficiales (<strong>NSCA</strong>, <strong>ACSM</strong> y <strong>ExRx.net</strong>), ideales si hay molestia articular o falta de equipo.
+            </p>
+            <div id="swap-options-list" class="space-y-2.5">
+                <!-- Dinámico -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Fuentes Oficiales -->
+    <div id="sources-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white dark:bg-gh-panel border border-slate-200 dark:border-gh-border rounded-t-2xl sm:rounded-2xl w-full max-w-lg max-h-[85vh] overflow-y-auto p-5 space-y-4">
+            <div class="flex items-start justify-between gap-2">
+                <h3 class="font-bold text-base">Fuentes Científicas y Criterios</h3>
+                <button onclick="closeModal('sources-modal')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-gh-border/50 text-slate-500">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="space-y-3 text-sm text-slate-600 dark:text-gh-text">
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-gh-bg border border-slate-200 dark:border-gh-border">
+                    <h4 class="font-semibold text-slate-900 dark:text-white">NSCA (National Strength and Conditioning Association)</h4>
+                    <p class="text-xs mt-1 text-slate-500 dark:text-gh-muted">Principio de sobrecarga progresiva y regla de doble progresión (2-for-2 rule): aumentar la carga cuando se completan todas las series en el límite superior de repeticiones con técnica estricta.</p>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-gh-bg border border-slate-200 dark:border-gh-border">
+                    <h4 class="font-semibold text-slate-900 dark:text-white">ACSM (American College of Sports Medicine)</h4>
+                    <p class="text-xs mt-1 text-slate-500 dark:text-gh-muted">Recomendaciones de entrenamiento de fuerza e hipertrofia para adultos mayores de 40 años: prioridad a la salud articular, rangos controlados de 6-12 repeticiones y descanso adecuado entre sesiones (split Upper/Lower 4 días).</p>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-gh-bg border border-slate-200 dark:border-gh-border">
+                    <h4 class="font-semibold text-slate-900 dark:text-white">ExRx.net (Exercise Prescription)</h4>
+                    <p class="text-xs mt-1 text-slate-500 dark:text-gh-muted">Catálogo biomecánico utilizado para definir las sustituciones equivalentes según el patrón de movimiento (empuje/tracción horizontal y vertical, bisagra de cadera, dominante de rodilla).</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Backup JSON -->
+    <div id="backup-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white dark:bg-gh-panel border border-slate-200 dark:border-gh-border rounded-t-2xl sm:rounded-2xl w-full max-w-md p-5 space-y-4">
+            <div class="flex items-start justify-between gap-2">
+                <h3 class="font-bold text-base">Copia de seguridad (JSON)</h3>
+                <button onclick="closeModal('backup-modal')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-gh-border/50 text-slate-500">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-gh-muted">Tus datos se guardan automáticamente en este navegador. Exporta un archivo JSON para hacer copias o pasarlo a otro dispositivo.</p>
+            <div class="flex flex-col gap-2.5">
+                <button onclick="exportJSON()" class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium transition">
+                    Descargar copia JSON
+                </button>
+                <label class="w-full py-2.5 px-4 rounded-xl border border-slate-300 dark:border-gh-border hover:bg-slate-50 dark:hover:bg-gh-bg text-center text-sm font-medium cursor-pointer transition">
+                    Importar archivo JSON
+                    <input type="file" accept=".json" onchange="importJSON(event)" class="hidden">
+                </label>
+                <button onclick="resetAllData()" class="w-full py-2 px-4 rounded-xl text-rose-600 dark:text-gh-danger hover:bg-rose-500/10 text-xs font-medium transition mt-1">
+                    Restablecer datos de fábrica
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast de notificación -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2 rounded-xl shadow-lg text-xs font-medium transition"></div>
+
+    <script>
+        const STORAGE_KEY = 'ironlog_upper_lower_v1';
+
+        // Datos iniciales estructurados con progresión doble y sustituciones basadas en NSCA/ACSM/ExRx
+        const DEFAULT_DATA = {
+            currentDay: 'lunes',
+            days: {
+                lunes: {
+                    short: 'LUN',
+                    title: 'Fuerza • Tronco Superior',
+                    subtitle: 'Multiarticulares pesados • Descanso 2-3 min entre series',
+                    isRest: false,
+                    exercises: [
+                        {
+                            id: 'l1',
+                            name: 'Press de banca con barra',
+                            type: 'compound',
+                            increment: 2.5,
+                            setsCount: 4,
+                            minReps: 6,
+                            maxReps: 8,
+                            sets: [
+                                { weight: 70, reps: 8, done: false },
+                                { weight: 70, reps: 8, done: false },
+                                { weight: 70, reps: 7, done: false },
+                                { weight: 70, reps: 7, done: false }
+                            ],
+                            alternatives: [
+                                { name: 'Press plano con mancuernas', source: 'ExRx.net / ACSM', reason: 'Mayor libertad de muñeca y hombro; reduce estrés articular en mayores de 40 años.' },
+                                { name: 'Press de pecho en máquina convergente', source: 'ACSM', reason: 'Estabilidad total para llevar la serie cerca del fallo de forma segura.' }
+                            ]
+                        },
+                        {
+                            id: 'l2',
+                            name: 'Remo con barra',
+                            type: 'compound',
+                            increment: 2.5,
+                            setsCount: 4,
+                            minReps: 6,
+                            maxReps: 8,
+                            sets: [
+                                { weight: 65, reps: 8, done: false },
+                                { weight: 65, reps: 8, done: false },
+                                { weight: 65, reps: 8, done: false },
+                                { weight: 65, reps: 8, done: false }
+                            ],
+                            alternatives: [
+                                { name: 'Remo con pecho apoyado en banco', source: 'NSCA / ExRx.net', reason: 'Elimina la fatiga lumbar manteniendo el mismo estímulo en dorsal y trapecio.' },
+                                { name: 'Remo en polea baja (gironda)', source: 'ExRx.net', reason: 'Tensión constante y fácil ajuste de agarre neutro.' }
+                            ]
+                        },
+                        {
+                            id: 'l3',
+                            name: 'Press militar con barra',
+                            type: 'compound',
+                            increment: 2.5,
+                            setsCount: 3,
+                            minReps: 6,
+                            maxReps: 8,
+                            sets: [
+                                { weight: 42.5, reps: 7, done: false },
+                                { weight: 42.5, reps: 6, done: false },
+                                { weight: 42.5, reps: 6, done: false }
+                            ],
+                            alternatives: [
+                                { name: 'Press militar sentado con mancuernas', source: 'ACSM', reason: 'Permite un plano escapular más natural para cuidar el manguito rotador.' },
+                                { name: 'Landmine press a una mano', source: 'NSCA', reason: 'Excelente opción si hay molestia al elevar los brazos completamente.' }
+                            ]
+                        },
+                        {
+                            id: 'l4',
+                            name: 'Dominadas lastradas',
+                            type: 'compound',
+                            increment: 2.5,
+                            setsCount: 3,
+                            minReps: 6,
+                            maxReps: 8,
+                            sets: [
+                                { weight: 10, reps: 7, done: false },
+                                { weight: 10, reps: 6, done: false },
+                                { weight: 10, reps: 6, done: false }
+                            ],
+                            alternatives: [
+                                { name: 'Jalón al pecho agarre neutro', source: 'ExRx.net', reason: 'Permite progresar en cargas exactas de 2.5 kg y alivia tensión en codos.' }
+                            ]
+                        },
+                        {
+                            id: 'l5',
+                            name: 'Face pulls en polea',
+                            type: 'isolation',
+                            increment: 1.25,
+                            setsCount: 3,
+                            minReps: 12,
+                            maxReps: 15,
+                            sets: [
+                                { weight: 15, reps: 15, done: false },
+                                { weight: 15, reps: 14, done: false },
+                                { weight: 15, reps: 13, done: false }
+                            ],
+                            alternatives: [
+                                { name: 'Pájaros con mancuernas en banco', source: 'ExRx.net', reason: 'Aislamiento del deltoides posterior sin depender de poleas.' }
+                            ]
+                        }
+                    ]
+                },
+                martes: {
+                    short: 'MAR',
+                    title: 'Fuerza • Tronco Inferior',
+                    subtitle: 'Patrones dominantes de rodilla y cadera • Descanso 2.5-3 min',
+                    isRest: false,
+                    exercises: [
+                        {
+                            id: 'm1',
+                            name: 'Sentadilla trasera con barra',
+                            type: 'compound',
+                            increment: 2.5,
+                            setsCount: 4,
+                            minReps: 6,
+                            maxReps: 8,
+                            sets: [
+                                { weight: 90, reps: 8, done: false },
+                                { weight: 90, reps: 7, done: false },
+                                { weight: 90, reps: 7, done: false },
+                                { weight: 90, reps: 6, done: false }
+                            ],
+                            alternatives: [
+                                { name: 'Sentadilla Hack en máquina', source: 'NSCA / ACSM', reason: 'Reduce la compresión axial en la columna lumbar manteniendo alto estímulo en cuádriceps.' },
+                                { name: 'Sentadilla frontal o Goblet pesada', source: 'NSCA', reason: 'Fomenta una postura más vertical y reduce estrés en la espalda baja.' }
+                            ]
+                        },
+                        {
+                            id: 'm2',
+                            name: 'Peso muerto rumano (RDL)',
+                            type: 'compound',
+                            increment: 2.5,
+                            setsCount: 4,
+                            minReps: 6,
+                            maxReps: 8,
+                            sets: [
+                                { weight: 85, reps: 8, done: false },
+                                { weight: 85, reps: 8, done: false },
+                                { weight: 85, reps: 8, done: false },
+                                { weight: 85, reps: 8, done: false }
+                            ],
+                            alternatives: [
+                                { name: 'Peso muerto rumano con mancuernas', source: 'ExRx.net', reason: 'Permite mantener las cargas pegadas al centro de gravedad con mayor comodidad lumbar.' }
+                            ]
+                        },
+                        {
+                            id: 'm3',
+                            name: 'Prensa de piernas 45°',
+                            type: 'compound',
+                            increment: 5,
+                            setsCount: 3,
+                            minReps: 8,
+                            maxReps: 10,
+                            sets: [
+                                { weight: 160, reps: 10, done: false },
+                                { weight: 160, reps: 9, done: false },
+                                { weight: 160, reps: 9, done: false }
+                            ],
+                            alternatives: [
+                                { name: 'Zancadas caminando con mancuernas', source: 'NSCA', reason: 'Trabajo unilateral que equilibra fuerza y estabilidad de cadera.' }
+                            ]
+                        },
+                        {
+                            id: 'm4',
+                            name: 'Curl femoral tumbado',
+                            type: 'isolation',
+                            increment: 2,
+                            setsCount: 3,
+                            minReps: 10,
+                            maxReps: 12,
+                            sets: [
+                                { weight: 40, reps: 12, done: false },
+                                { weight: 40, reps: 11, done: false },
+                                { weight: 40, reps: 10, done: false }
+                            ],
+                            alternatives: [
+                                { name: 'Curl femoral sentado', source: 'ACSM / ExRx.net', reason: 'Coloca los isquiotibiales en mayor estiramiento, ideal para hipertrofia.' }
+                            ]
+                        },
+                        {
+                            id: 'm5',
+                            name: 'Elevación de gemelos de pie',
+                            type: 'isolation',
+                            increment: 2.5,
+                            setsCount: 4,
+                            minReps: 10,
+                            maxReps: 12,
+                            sets: [
+                                { weight: 60, reps: 12, done: false },
+                                { weight: 60, reps: 12, done: false },
+                                { weight: 60, reps: 11, done: false },
+                                { weight: 60, reps: 10, done: false }
+                            ],
+                            alternatives: [
+                                { name: 'Gemelos en prensa de piernas', source: 'ExRx.net', reason: 'Evita cargar peso directamente sobre los hombros.' }
+                            ]
+                        }
+                    ]
+                },
+                miercoles: {
+                    short: 'MIÉ',
+                    title: 'Descanso • Recuperación Activa',
+                    subtitle: 'Día clave para la síntesis proteica y salud articular',
+                    isRest: true,
+                    tips: [
+                        'Camina entre 8.000 y 10.000 pasos a ritmo ligero.',
+                        '10-15 minutos de movilidad torácica, caderas y hombros.',
+                        'Prioriza dormir 7-8 horas para optimizar la recuperación muscular.',
+                        'Mantén tu ingesta habitual de proteína (1.6 - 2.0 g/kg ≈ 140-165 g/día).'
+                    ]
+                },
+                jueves: {
+                    short: 'JUE',
+                    title: 'Hipertrofia • Tronco Superior',
+                    subtitle: 'Volumen controlado y estrés metabólico • Descanso 90-120 s',
+                    isRest: false,
+                    exercises: [
+                        {
+                            id: 'j1',
+                            name: 'Press inclinado con mancuernas',
+                            type: 'compound',
+                            increment: 2,
+                            setsCount: 4,
+                            minReps: 10,
+                            maxReps: 12,
+                            sets: [
+                                { weight: 26, reps: 12, done: false },
+                                { weight: 26, reps: 11, done: false },
+                                { weight: 26, reps: 10, done: false },
+                                { weight: 26, reps: 10, done: false }
+                            ],
+                            alternatives: [
+                                { name: 'Press inclinado en multipower', source: 'ExRx.net', reason: 'Mayor estabilidad para enfocarse puramente en el pectoral superior.' }
+                            ]
+                        },
+                        {
+                            id: 'j2',
+                            name: 'Jalón al pecho',
+                            type: 'compound',
+                            increment: 2.5,
+                            setsCount: 4,
+                            minReps: 10,
+                            maxReps: 12,
+                            sets: [
+                                { weight: 55, reps: 12, done: false },
+                                { weight: 55, reps: 12, done: false },
+                                { weight: 55, reps: 11, done: false },
+                                { weight: 55, reps: 11, done: false }
+                            ],
+                            alternatives: [
+                                { name: 'Jalón con agarre estrecho', source: 'ExRx.net', reason: 'Enfatiza la porción inferior del dorsal y protege el hombro.' }
+                            ]
+                        },
+                        {
+                            id: 'j3',
+                            name: 'Aperturas en polea alta',
+                            type: 'isolation',
+                            increment: 1.5,
+                            setsCount: 3,
+                            minReps: 12,
+                            maxReps: 15,
+                            sets: [
+                                { weight: 12.5, reps: 15, done: false },
+                                { weight: 12.5, reps: 14, done: false },
+                                { weight: 12.5, reps: 13, done: false }
+                            ],
+                            alternatives: [
+                                { name: 'Peck deck (máquina de aperturas)', source: 'ACSM', reason: 'Aislamiento seguro sin tensión excesiva en el tendón del bíceps.' }
+                            ]
+                        },
+                        {
+                            id: 'j4',
+                            name: 'Elevaciones laterales con mancuernas',
+                            type: 'isolation',
+                            increment: 1,
+                            setsCount: 4,
+                            minReps: 12,
+                            maxReps: 15,
+                            sets: [
+                                { weight: 10, reps: 15, done: false },
+                                { weight: 10, reps: 14, done: false },
+                                { weight: 10, reps: 13, done: false },
+                                { weight: 10, reps: 12, done: false }
+                            ],
+                            alternatives: [
+                                { name: 'Elevaciones laterales en polea', source: 'ExRx.net', reason: 'Tensión continua desde el inicio del movimiento.' }
+                            ]
+                        },
+                        {
+                            id: 'j5',
+                            name: 'Curl de bíceps con mancuernas',
+                            type: 'isolation',
+                            increment: 1,
+                            setsCount: 3,
+                            minReps: 10,
+                            maxReps: 12,
+                            sets: [
+                                { weight: 12, reps: 12, done: false },
+                                { weight: 12, reps: 12, done: false },
+                                { weight: 12, reps: 11, done: false }
+                            ],
+                            alternatives: [
+                                { name: 'Curl martillo con mancuernas', source: 'ExRx.net', reason: 'Menor estrés en muñeca y codo (braquiorradial y braquial).' }
+                            ]
+                        },
+                        {
+                            id: 'j6',
+                            name: 'Extensión de tríceps en polea',
+                            type: 'isolation',
+                            increment: 1.5,
+                            setsCount: 3,
+                            minReps: 10,
+                            maxReps: 12,
+                            sets: [
+                                { weight: 22.5, reps: 12, done: false },
+                                { weight: 22.5, reps: 11, done: false },
+                                { weight: 22.5, reps: 10, done: false }
+                            ],
+                            alternatives: [
+                                { name: 'Press francés con mancuernas', source: 'NSCA', reason: 'Mayor estiramiento de la cabeza larga del tríceps.' }
+                            ]
+                        }
+                    ]
+                },
+                viernes: {
+                    short: 'VIE',
+                    title: 'Hipertrofia • Tronco Inferior & Core',
+                    subtitle: 'Trabajo unilateral, glúteo y aislamiento • Descanso 90-120 s',
+                    isRest: false,
+                    exercises: [
+                        {
+                            id: 'v1',
+                            name: 'Sentadilla búlgara con mancuernas',
+                            type: 'compound',
+                            increment: 2,
+                            setsCount: 3,
+                            minReps: 10,
+                            maxReps: 12,
+                            sets: [
+                                { weight: 16, reps: 10, done: false },
+                                { weight: 16, reps: 10, done: false },
+                                { weight: 16, reps: 10, done: false }
+                            ],
+                            alternatives: [
+                                { name: 'Zancada atrás con mancuernas', source: 'NSCA / ExRx.net', reason: 'Más estable y amigable para la rodilla que la búlgara.' }
+                            ]
+                        },
+                        {
+                            id: 'v2',
+                            name: 'Hip thrust con barra',
+                            type: 'compound',
+                            increment: 5,
+                            setsCount: 4,
+                            minReps: 10,
+                            maxReps: 12,
+                            sets: [
+                                { weight: 90, reps: 12, done: false },
+                                { weight: 90, reps: 11, done: false },
+                                { weight: 90, reps: 10, done: false },
+                                { weight: 90, reps: 10, done: false }
+                            ],
+                            alternatives: [
+                                { name: 'Puente de glúteo en máquina', source: 'ACSM', reason: 'Preparación más rápida y sin presión incomoda en la cadera.' }
+                            ]
+                        },
+                        {
+                            id: 'v3',
+                            name: 'Extensiones de cuádriceps',
+                            type: 'isolation',
+                            increment: 2.5,
+                            setsCount: 3,
+                            minReps: 12,
+                            maxReps: 15,
+                            sets: [
+                                { weight: 45, reps: 15, done: false },
+                                { weight: 45, reps: 14, done: false },
+                                { weight: 45, reps: 13, done: false }
+                            ],
+                            alternatives: [
+                                { name: 'Sentadilla sissy asistida', source: 'ExRx.net', reason: 'Excelente alternativa sin máquina si se tiene buena movilidad.' }
+                            ]
+                        },
+                        {
+                            id: 'v4',
+                            name: 'Curl femoral sentado',
+                            type: 'isolation',
+                            increment: 2,
+                            setsCount: 3,
+                            minReps: 12,
+                            maxReps: 15,
+                            sets: [
+                                { weight: 35, reps: 15, done: false },
+                                { weight: 35, reps: 14, done: false },
+                                { weight: 35, reps: 14, done: false }
+                            ],
+                            alternatives: [
+                                { name: 'Curl femoral tumbado', source: 'ExRx.net', reason: 'Equivalente biomecánico para aislar los isquiotibiales.' }
+                            ]
+                        },
+                        {
+                            id: 'v5',
+                            name: 'Elevación de talones sentado',
+                            type: 'isolation',
+                            increment: 2.5,
+                            setsCount: 4,
+                            minReps: 12,
+                            maxReps: 15,
+                            sets: [
+                                { weight: 35, reps: 15, done: false },
+                                { weight: 35, reps: 14, done: false },
+                                { weight: 35, reps: 13, done: false },
+                                { weight: 35, reps: 12, done: false }
+                            ],
+                            alternatives: [
+                                { name: 'Gemelos a una pierna con mancuerna', source: 'ExRx.net', reason: 'Trabajo unilateral del sóleo y gemelo.' }
+                            ]
+                        },
+                        {
+                            id: 'v6',
+                            name: 'Crunch en polea alta',
+                            type: 'isolation',
+                            increment: 2.5,
+                            setsCount: 3,
+                            minReps: 12,
+                            maxReps: 15,
+                            sets: [
+                                { weight: 25, reps: 15, done: false },
+                                { weight: 25, reps: 14, done: false },
+                                { weight: 25, reps: 13, done: false }
+                            ],
+                            alternatives: [
+                                { name: 'Rueda abdominal (Ab Wheel)', source: 'NSCA', reason: 'Gran activación de estabilidad del core sin sobrecargar el cuello.' }
+                            ]
+                        }
+                    ]
+                }
+            },
+            measurements: [
+                { date: '2026-10', weight: 83.2, waist: 85.0, arm: 37.5, thigh: 57.5 },
+                { date: '2026-11', weight: 83.6, waist: 85.0, arm: 37.8, thigh: 57.8 },
+                { date: '2026-12', weight: 84.0, waist: 85.5, arm: 38.0, thigh: 58.2 }
+            ]
+        };
+
+        let appData = loadData();
+        let activeChartMetric = 'weight';
+        let swapTarget = { dayKey: null, exId: null };
+
+        // Variables del temporizador
+        let timerSeconds = 120;
+        let timerInterval = null;
+        let isTimerRunning = false;
+
+        function loadData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return structuredClone(DEFAULT_DATA);
+                return JSON.parse(raw);
+            } catch (e) {
+                return structuredClone(DEFAULT_DATA);
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            updateHeaderWeight();
+        }
+
+        function updateHeaderWeight() {
+            const m = appData.measurements;
+            if (m && m.length > 0) {
+                const latest = [...m].sort((a, b) => a.date.localeCompare(b.date)).pop();
+                document.getElementById('header-weight').textContent = Number(latest.weight).toFixed(1);
+            }
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.remove('hidden');
+            setTimeout(() => t.classList.add('hidden'), 2600);
+        }
+
+        // Tema claro/oscuro
+        function toggleTheme() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            localStorage.setItem('ironlog_theme', html.classList.contains('dark') ? 'dark' : 'light');
+            renderChart();
+        }
+
+        if (localStorage.getItem('ironlog_theme') === 'light') {
+            document.documentElement.classList.remove('dark');
+        }
+
+        // Navegación entre pestañas
+        function switchTab(tab) {
+            const views = ['rutina', 'medidas'];
+            views.forEach(v => {
+                document.getElementById(`view-${v}`).classList.toggle('hidden', v !== tab);
+                const btn = document.getElementById(`tab-${v}`);
+                if (v === tab) {
+                    btn.className = 'py-2.5 border-b-2 font-medium whitespace-nowrap transition flex items-center gap-1.5 border-orange-500 dark:border-[#f78166] text-slate-900 dark:text-white';
+                } else {
+                    btn.className = 'py-2.5 border-b-2 border-transparent font-medium whitespace-nowrap transition flex items-center gap-1.5 text-slate-500 dark:text-gh-muted hover:text-slate-800 dark:hover:text-gh-text';
+                }
+            });
+            if (tab === 'medidas') renderMeasurements();
+        }
+
+        // Lógica de Doble Progresión Inteligente
+        function getProgressionStatus(ex) {
+            const allHitMax = ex.sets.every(s => Number(s.reps) >= ex.maxReps);
+            if (allHitMax) {
+                const inc = ex.increment || (ex.type === 'compound' ? 2.5 : 1.5);
+                return {
+                    type: 'up',
+                    badge: `¡Subir peso! (+${inc} kg)`,
+                    detail: `Completaste ${ex.sets.length}×${ex.maxReps}. En la próxima sesión sube a ${round2(Number(ex.sets[0].weight) + inc)} kg y apunta a ${ex.minReps} reps.`,
+                    classes: 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-gh-successBright'
+                };
+            }
+            const nextReps = ex.sets.map(s => Math.min(ex.maxReps, Number(s.reps) + 1));
+            return {
+                type: 'hold',
+                badge: 'Mantener peso • Sumar +1 rep',
+                detail: `Aún hay margen en el rango ${ex.minReps}-${ex.maxReps}. Busca ${nextReps.join('/')} reps con el mismo peso.`,
+                classes: 'bg-amber-500/10 border-amber-500/30 text-amber-700 dark:text-gh-warn'
+            };
+        }
+
+        function round2(n) {
+            return Math.round(n * 100) / 100;
+        }
+
+        // Renderizado de Rutina
+        function renderDaySelector() {
+            const container = document.getElementById('day-selector');
+            const keys = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes'];
+            container.innerHTML = keys.map(k => {
+                const d = appData.days[k];
+                const active = appData.currentDay === k;
+                const base = 'py-2 px-1 rounded-xl border text-center transition cursor-pointer ';
+                const style = active
+                    ? 'bg-slate-900 dark:bg-gh-accent/15 border-slate-900 dark:border-gh-accent text-white dark:text-gh-accent font-semibold shadow-sm'
+                    : 'bg-white dark:bg-gh-panel border-slate-200 dark:border-gh-border text-slate-600 dark:text-gh-muted hover:border-slate-300 dark:hover:border-gh-muted';
+                return `
+                    <button onclick="selectDay('${k}')" class="${base + style}">
+                        <div class="text-xs tracking-wide">${d.short}</div>
+                        <div class="text-[10px] opacity-80 truncate">${d.isRest ? 'Descanso' : 'Entreno'}</div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectDay(dayKey) {
+            appData.currentDay = dayKey;
+            saveData();
+            renderRoutine();
+        }
+
+        function renderRoutine() {
+            renderDaySelector();
+            const dayKey = appData.currentDay;
+            const day = appData.days[dayKey];
+
+            const header = document.getElementById('day-header');
+            const container = document.getElementById('exercises-container');
+
+            if (day.isRest) {
+                header.innerHTML = `
+                    <div>
+                        <h2 class="font-bold text-base">${day.title}</h2>
+                        <p class="text-xs text-slate-500 dark:text-gh-muted mt-0.5">${day.subtitle}</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-xs font-medium bg-blue-500/10 text-blue-600 dark:text-gh-accent self-start sm:self-center">Recuperación</span>
+                `;
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-gh-panel border border-slate-200 dark:border-gh-border rounded-xl p-5 space-y-3">
+                        <h3 class="font-semibold text-sm">Recomendaciones para hoy</h3>
+                        <ul class="space-y-2 text-sm text-slate-600 dark:text-gh-text">
+                            ${day.tips.map(t => `
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0"></span>
+                                    <span>${t}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                `;
+                return;
+            }
+
+            const totalSets = day.exercises.reduce((acc, ex) => acc + ex.sets.length, 0);
+            const doneSets = day.exercises.reduce((acc, ex) => acc + ex.sets.filter(s => s.done).length, 0);
+
+            header.innerHTML = `
+                <div>
+                    <h2 class="font-bold text-base">${day.title}</h2>
+                    <p class="text-xs text-slate-500 dark:text-gh-muted mt-0.5">${day.subtitle}</p>
+                </div>
+                <div class="flex items-center gap-2 self-start sm:self-center">
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-gh-bg border border-slate-200 dark:border-gh-border text-xs font-mono">
+                        ${doneSets}/${totalSets} series
+                    </span>
+                    <button onclick="resetDayChecks('${dayKey}')" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-gh-border hover:bg-slate-100 dark:hover:bg-gh-border/50 text-xs text-slate-600 dark:text-gh-muted transition">
+                        Limpiar ✓
+                    </button>
+                </div>
+            `;
+
+            container.innerHTML = day.exercises.map(ex => {
+                const prog = getProgressionStatus(ex);
+                return `
+                    <article class="bg-white dark:bg-gh-panel border border-slate-200 dark:border-gh-border rounded-xl overflow-hidden">
+                        <div class="p-4 border-b border-slate-100 dark:border-gh-border/70 flex items-start justify-between gap-3">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h3 class="font-semibold text-sm sm:text-base">${ex.name}</h3>
+                                    <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-slate-100 dark:bg-gh-bg text-slate-600 dark:text-gh-muted border border-slate-200 dark:border-gh-border">
+                                        ${ex.sets.length} × ${ex.minReps}-${ex.maxReps} reps
+                                    </span>
+                                </div>
+                                <div class="mt-2 px-2.5 py-1.5 rounded-lg border text-xs ${prog.classes}">
+                                    <span class="font-semibold">${prog.badge}</span>
+                                    <span class="hidden sm:inline opacity-80"> — ${prog.detail}</span>
+                                    <div class="sm:hidden opacity-85 mt-0.5 text-[11px]">${prog.detail}</div>
+                                </div>
+                            </div>
+                            <button onclick="openSwapModal('${dayKey}', '${ex.id}')" title="Sustituir ejercicio" class="shrink-0 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-gh-border hover:bg-slate-100 dark:hover:bg-gh-border/50 text-xs font-medium text-slate-600 dark:text-gh-muted flex items-center gap-1 transition">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                                <span class="hidden sm:inline">Sustituir</span>
+                            </button>
+                        </div>
+
+                        <div class="p-3 sm:p-4">
+                            <div class="grid grid-cols-12 text-[11px] font-medium text-slate-500 dark:text-gh-muted px-1 pb-2">
+                                <div class="col-span-2">Serie</div>
+                                <div class="col-span-4 text-center">Peso (kg)</div>
+                                <div class="col-span-4 text-center">Reps</div>
+                                <div class="col-span-2 text-right">Hecho</div>
+                            </div>
+                            <div class="space-y-2">
+                                ${ex.sets.map((s, idx) => `
+                                    <div class="grid grid-cols-12 items-center gap-2 px-1 py-1 rounded-lg ${s.done ? 'bg-emerald-500/5 dark:bg-gh-success/10' : ''}">
+                                        <div class="col-span-2 font-mono text-xs text-slate-500 dark:text-gh-muted">#${idx + 1}</div>
+                                        <div class="col-span-4">
+                                            <input type="number" step="0.5" value="${s.weight}" onchange="updateSet('${dayKey}', '${ex.id}', ${idx}, 'weight', this.value)"
+                                                class="w-full text-center font-mono text-sm py-1.5 rounded-lg border border-slate-200 dark:border-gh-border bg-slate-50 dark:bg-gh-bg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        </div>
+                                        <div class="col-span-4">
+                                            <input type="number" step="1" min="0" value="${s.reps}" onchange="updateSet('${dayKey}', '${ex.id}', ${idx}, 'reps', this.value)"
+                                                class="w-full text-center font-mono text-sm py-1.5 rounded-lg border border-slate-200 dark:border-gh-border bg-slate-50 dark:bg-gh-bg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        </div>
+                                        <div class="col-span-2 flex justify-end">
+                                            <button onclick="toggleSetDone('${dayKey}', '${ex.id}', ${idx})"
+                                                class="w-8 h-8 rounded-lg border flex items-center justify-center transition ${s.done ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-slate-300 dark:border-gh-border text-transparent hover:border-slate-400'}">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            ${prog.type === 'up' ? `
+                                <div class="mt-3 flex justify-end">
+                                    <button onclick="applyWeightIncrease('${dayKey}', '${ex.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium transition">
+                                        Aplicar subida (+${ex.increment} kg)
+                                    </button>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function updateSet(dayKey, exId, idx, field, val) {
+            const ex = appData.days[dayKey].exercises.find(e => e.id === exId);
+            if (!ex) return;
+            ex.sets[idx][field] = Number(val) || 0;
+            saveData();
+            renderRoutine();
+        }
+
+        function toggleSetDone(dayKey, exId, idx) {
+            const ex = appData.days[dayKey].exercises.find(e => e.id === exId);
+            if (!ex) return;
+            ex.sets[idx].done = !ex.sets[idx].done;
+            saveData();
+            renderRoutine();
+            if (ex.sets[idx].done) {
+                startTimer(ex.type === 'compound' ? 150 : 90);
+            }
+        }
+
+        function applyWeightIncrease(dayKey, exId) {
+            const ex = appData.days[dayKey].exercises.find(e => e.id === exId);
+            if (!ex) return;
+            const inc = ex.increment || 2.5;
+            ex.sets.forEach(s => {
+                s.weight = round2(Number(s.weight) + inc);
+                s.reps = ex.minReps;
+                s.done = false;
+            });
+            saveData();
+            renderRoutine();
+            showToast(`Peso subido en ${ex.name}`);
+        }
+
+        function resetDayChecks(dayKey) {
+            appData.days[dayKey].exercises.forEach(ex => ex.sets.forEach(s => s.done = false));
+            saveData();
+            renderRoutine();
+            showToast('Series reiniciadas para la nueva sesión');
+        }
+
+        // Modal de Sustitución de Ejercicios
+        function openSwapModal(dayKey, exId) {
+            const ex = appData.days[dayKey].exercises.find(e => e.id === exId);
+            if (!ex) return;
+            swapTarget = { dayKey, exId };
+            document.getElementById('swap-modal-title').textContent = ex.name;
+            const list = document.getElementById('swap-options-list');
+            list.innerHTML = ex.alternatives.map((alt, i) => `
+                <div class="p-3.5 rounded-xl border border-slate-200 dark:border-gh-border bg-slate-50 dark:bg-gh-bg space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <div class="font-semibold text-sm">${alt.name}</div>
+                            <span class="inline-block mt-1 text-[10px] font-mono px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-gh-accent">${alt.source}</span>
+                        </div>
+                        <button onclick="applyExerciseSwap(${i})" class="shrink-0 px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-gh-accent text-white dark:text-gh-bg text-xs font-medium transition hover:opacity-90">
+                            Elegir
+                        </button>
+                    </div>
+                    <p class="text-xs text-slate-600 dark:text-gh-muted leading-relaxed">${alt.reason}</p>
+                </div>
+            `).join('');
+            openModal('swap-modal');
+        }
+
+        function applyExerciseSwap(altIndex) {
+            const { dayKey, exId } = swapTarget;
+            const ex = appData.days[dayKey].exercises.find(e => e.id === exId);
+            if (!ex) return;
+            const oldName = ex.name;
+            const chosen = ex.alternatives[altIndex];
+            ex.name = chosen.name;
+            ex.alternatives[altIndex] = {
+                name: oldName,
+                source: 'Anterior en tu rutina',
+                reason: 'Volver al ejercicio original de la planificación.'
+            };
+            saveData();
+            closeModal('swap-modal');
+            renderRoutine();
+            showToast(`Sustituido por: ${ex.name}`);
+        }
+
+        // Seguimiento Mensual de Medidas
+        function renderMeasurements() {
+            const sorted = [...appData.measurements].sort((a, b) => a.date.localeCompare(b.date));
+            const latest = sorted[sorted.length - 1];
+            const prev = sorted.length > 1 ? sorted[sorted.length - 2] : null;
+
+            const monthInput = document.getElementById('m-date');
+            if (!monthInput.value) {
+                const now = new Date();
+                monthInput.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+            }
+
+            const metrics = [
+                { key: 'weight', label: 'Peso', unit: 'kg', goodUp: true },
+                { key: 'waist', label: 'Cintura', unit: 'cm', goodUp: false },
+                { key: 'arm', label: 'Brazo', unit: 'cm', goodUp: true },
+                { key: 'thigh', label: 'Muslo', unit: 'cm', goodUp: true }
+            ];
+
+            document.getElementById('measurements-cards').innerHTML = metrics.map(m => {
+                const val = latest ? latest[m.key] : '-';
+                let diffHtml = '<span class="text-slate-400 text-[11px]">Sin mes previo</span>';
+                if (latest && prev) {
+                    const diff = round2(latest[m.key] - prev[m.key]);
+                    const sign = diff > 0 ? '+' : '';
+                    const color = diff === 0
+                        ? 'text-slate-400'
+                        : (m.key === 'waist' ? (diff <= 0.5 ? 'text-emerald-500' : 'text-amber-500') : (diff >= 0 ? 'text-emerald-500' : 'text-amber-500'));
+                    diffHtml = `<span class="${color} text-[11px] font-mono">${sign}${diff} ${m.unit} vs mes ant.</span>`;
+                }
+                return `
+                    <div class="bg-white dark:bg-gh-panel border border-slate-200 dark:border-gh-border rounded-xl p-3.5">
+                        <div class="text-xs text-slate-500 dark:text-gh-muted">${m.label}</div>
+                        <div class="font-mono font-bold text-xl mt-0.5">${val} <span class="text-xs font-normal text-slate-400">${m.unit}</span></div>
+                        <div class="mt-1">${diffHtml}</div>
+                    </div>
+                `;
+            }).join('');
+
+            const tbody = document.getElementById('measurements-table');
+            tbody.innerHTML = [...sorted].reverse().map(row => `
+                <tr class="hover:bg-slate-50 dark:hover:bg-gh-bg/40 transition">
+                    <td class="px-4 py-2.5 font-mono text-xs font-medium">${row.date}</td>
+                    <td class="px-4 py-2.5 font-mono">${row.weight} kg</td>
+                    <td class="px-4 py-2.5 font-mono">${row.waist} cm</td>
+                    <td class="px-4 py-2.5 font-mono">${row.arm} cm</td>
+                    <td class="px-4 py-2.5 font-mono">${row.thigh} cm</td>
+                    <td class="px-4 py-2.5 text-right">
+                        <button onclick="deleteMeasurement('${row.date}')" class="text-xs text-rose-500 hover:underline">Borrar</button>
+                    </td>
+                </tr>
+            `).join('');
+
+            renderChart();
+        }
+
+        function saveMeasurement(e) {
+            e.preventDefault();
+            const entry = {
+                date: document.getElementById('m-date').value,
+                weight: parseFloat(document.getElementById('m-weight').value),
+                waist: parseFloat(document.getElementById('m-waist').value),
+                arm: parseFloat(document.getElementById('m-arm').value),
+                thigh: parseFloat(document.getElementById('m-thigh').value)
+            };
+            const idx = appData.measurements.findIndex(m => m.date === entry.date);
+            if (idx >= 0) appData.measurements[idx] = entry;
+            else appData.measurements.push(entry);
+            saveData();
+            renderMeasurements();
+            showToast(`Medidas guardadas para ${entry.date}`);
+        }
+
+        function deleteMeasurement(date) {
+            appData.measurements = appData.measurements.filter(m => m.date !== date);
+            saveData();
+            renderMeasurements();
+        }
+
+        function setChartMetric(metric) {
+            activeChartMetric = metric;
+            ['weight', 'waist', 'arm', 'thigh'].forEach(k => {
+                const btn = document.getElementById(`chart-btn-${k}`);
+                if (k === metric) {
+                    btn.className = 'px-2.5 py-1 rounded-md border border-blue-500 bg-blue-500/10 text-blue-600 dark:text-gh-accent font-medium';
+                } else {
+                    btn.className = 'px-2.5 py-1 rounded-md border border-slate-200 dark:border-gh-border text-slate-500 dark:text-gh-muted';
+                }
+            });
+            renderChart();
+        }
+
+        function renderChart() {
+            const container = document.getElementById('chart-container');
+            const data = [...appData.measurements].sort((a, b) => a.date.localeCompare(b.date));
+            if (data.length === 0) {
+                container.innerHTML = '<span class="text-xs text-slate-400">Añade tu primer registro para ver el gráfico.</span>';
+                return;
+            }
+            const values = data.map(d => d[activeChartMetric]);
+            const min = Math.min(...values) - 1;
+            const max = Math.max(...values) + 1;
+            const range = max - min || 1;
+
+            const w = 600, h = 180, padX = 45, padY = 26;
+            const innerW = w - padX * 2;
+            const innerH = h - padY * 2;
+
+            const pts = data.map((d, i) => {
+                const x = data.length === 1 ? w / 2 : padX + (i / (data.length - 1)) * innerW;
+                const y = padY + innerH - ((d[activeChartMetric] - min) / range) * innerH;
+                return { x, y, val: d[activeChartMetric], label: d.date };
+            });
+
+            const polyline = pts.map(p => `${p.x},${p.y}`).join(' ');
+            const isDark = document.documentElement.classList.contains('dark');
+            const gridColor = isDark ? '#30363d' : '#e2e8f0';
+            const textColor = isDark ? '#8b949e' : '#64748b';
+            const lineColor = isDark ? '#58a6ff' : '#2563eb';
+
+            container.innerHTML = `
+                <svg viewBox="0 0 ${w} ${h}" class="w-full h-full">
+                    <line x1="${padX}" y1="${padY}" x2="${w - padX}" y2="${padY}" stroke="${gridColor}" stroke-dasharray="4"/>
+                    <line x1="${padX}" y1="${padY + innerH / 2}" x2="${w - padX}" y2="${padY + innerH / 2}" stroke="${gridColor}" stroke-dasharray="4"/>
+                    <line x1="${padX}" y1="${padY + innerH}" x2="${w - padX}" y2="${padY + innerH}" stroke="${gridColor}"/>
+                    <polyline fill="none" stroke="${lineColor}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${polyline}"/>
+                    ${pts.map(p => `
+                        <circle cx="${p.x}" cy="${p.y}" r="5" fill="${lineColor}"/>
+                        <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" fill="${isDark ? '#c9d1d9' : '#0f172a'}" font-size="11" font-family="monospace" font-weight="600">${p.val}</text>
+                        <text x="${p.x}" y="${h - 6}" text-anchor="middle" fill="${textColor}" font-size="10" font-family="monospace">${p.label}</text>
+                    `).join('')}
+                </svg>
+            `;
+        }
+
+        // Temporizador de descanso
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function updateTimerUI() {
+            document.getElementById('timer-display').textContent = formatTime(timerSeconds);
+            document.getElementById('timer-toggle-btn').textContent = isTimerRunning ? 'Pausa' : 'Iniciar';
+            const dot = document.getElementById('timer-dot');
+            dot.className = isTimerRunning ? 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse' : 'w-2 h-2 rounded-full bg-slate-500';
+        }
+
+        function startTimer(seconds) {
+            clearInterval(timerInterval);
+            timerSeconds = seconds;
+            isTimerRunning = true;
+            updateTimerUI();
+            timerInterval = setInterval(() => {
+                timerSeconds--;
+                if (timerSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    timerSeconds = 0;
+                    isTimerRunning = false;
+                    showToast('¡Descanso terminado! Siguiente serie');
+                }
+                updateTimerUI();
+            }, 1000);
+        }
+
+        function toggleTimerPause() {
+            if (isTimerRunning) {
+                clearInterval(timerInterval);
+                isTimerRunning = false;
+                updateTimerUI();
+            } else {
+                startTimer(timerSeconds > 0 ? timerSeconds : 120);
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            timerSeconds = 120;
+            updateTimerUI();
+        }
+
+        // Modales
+        function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+        // Exportar / Importar JSON
+        function exportJSON() {
+            const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `ironlog-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Copia JSON descargada');
+        }
+
+        function importJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (parsed && parsed.days && parsed.measurements) {
+                        appData = parsed;
+                        saveData();
+                        renderRoutine();
+                        renderMeasurements();
+                        closeModal('backup-modal');
+                        showToast('Datos importados correctamente');
+                    } else {
+                        showToast('Archivo JSON no válido');
+                    }
+                } catch {
+                    showToast('Error al leer el archivo');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function resetAllData() {
+            appData = structuredClone(DEFAULT_DATA);
+            saveData();
+            renderRoutine();
+            renderMeasurements();
+            closeModal('backup-modal');
+            showToast('Datos restablecidos');
+        }
+
+        // Inicialización
+        updateHeaderWeight();
+        renderRoutine();
+        updateTimerUI();
+    </script>
+</body>
+</html>
